@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <defs>
+    <linearGradient id="g7" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a" />
+      <stop offset="100%" stop-color="#3b1d70" />
+    </linearGradient>
+  </defs>
+  <rect width="400" height="400" rx="36" fill="url(#g7)" />
+  <rect x="70" y="140" width="260" height="130" rx="18" fill="#1f2749" />
+  <rect x="90" y="160" width="220" height="90" rx="12" fill="#ffffff" opacity="0.9" />
+  <g fill="#6c2bfb">
+    <rect x="110" y="185" width="30" height="40" rx="6" />
+    <rect x="150" y="185" width="30" height="40" rx="6" />
+    <rect x="190" y="185" width="30" height="40" rx="6" />
+    <rect x="230" y="185" width="30" height="40" rx="6" />
+    <rect x="270" y="185" width="30" height="40" rx="6" />
+  </g>
+  <rect x="120" y="280" width="160" height="20" rx="10" fill="#884bff" />
+  <text x="200" y="340" text-anchor="middle" font-family="'Inter', sans-serif" font-size="30" font-weight="600" fill="#ccb5ff">
+    Flux Keyboard
+  </text>
+</svg>
+

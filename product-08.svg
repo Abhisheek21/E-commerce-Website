@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <defs>
+    <linearGradient id="g8" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ff9966" />
+      <stop offset="100%" stop-color="#ff5e62" />
+    </linearGradient>
+  </defs>
+  <rect width="400" height="400" rx="36" fill="url(#g8)" />
+  <path d="M120 130h160l40 160H80z" fill="#fff3f0" opacity="0.8" />
+  <rect x="135" y="150" width="130" height="140" rx="26" fill="#ffd1c6" />
+  <rect x="155" y="170" width="90" height="80" rx="18" fill="#ff977d" />
+  <rect x="150" y="250" width="100" height="40" rx="20" fill="#ff7354" />
+  <text x="200" y="340" text-anchor="middle" font-family="'Inter', sans-serif" font-size="30" font-weight="600" fill="#7c1a23">
+    Voyage Pack
+  </text>
+</svg>
+

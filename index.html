@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ShopEase | Modern E-Commerce Experience</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles/main.css" />
+  </head>
+  <body>
+    <header class="top-bar">
+      <div class="brand">
+        <div class="brand-mark">SE</div>
+        <span class="brand-name">ShopEase</span>
+      </div>
+      <nav class="top-navigation" aria-label="Primary">
+        <a href="#catalog" class="nav-link">Products</a>
+        <a href="#collections" class="nav-link">Collections</a>
+        <a href="#deals" class="nav-link">Deals</a>
+        <a href="#support" class="nav-link">Support</a>
+      </nav>
+      <div class="top-actions">
+        <button class="btn btn-text" data-login-trigger>Login</button>
+        <div class="cart-indicator" data-cart-indicator>
+          <span class="cart-icon" aria-hidden="true">🛒</span>
+          <span class="cart-count" data-cart-count>0</span>
+        </div>
+        <button class="btn btn-primary" data-scroll-to-checkout>
+          Checkout
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-content">
+          <p class="eyebrow">New Collection</p>
+          <h1>Everything you love about shopping, reimagined.</h1>
+          <p>
+            Log in, explore curated products, manage your cart, and checkout in
+            minutes with a seamless payment gateway experience.
+          </p>
+          <button class="btn btn-primary" data-scroll-to="catalog">
+            Explore Products
+          </button>
+        </div>
+        <div class="hero-visual" role="presentation"></div>
+      </section>
+
+      <section id="catalog" class="catalog">
+        <header class="section-header">
+          <div>
+            <p class="eyebrow">Browse</p>
+            <h2>Product catalog</h2>
+          </div>
+          <div class="filters">
+            <label class="filter filter-search">
+              <span>Search</span>
+              <input
+                type="search"
+                placeholder="Search products"
+                aria-label="Search products"
+                data-search-input
+              />
+            </label>
+            <label class="filter">
+              <span>Category</span>
+              <select data-category-filter>
+                <option value="all">All</option>
+              </select>
+            </label>
+            <label class="filter">
+              <span>Sort by</span>
+              <select data-sort-filter>
+                <option value="featured">Featured</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+                <option value="newest">Newest</option>
+              </select>
+            </label>
+          </div>
+        </header>
+        <div class="product-grid" data-product-grid aria-live="polite"></div>
+      </section>
+
+      <section id="collections" class="collections">
+        <header class="section-header">
+          <p class="eyebrow">Highlights</p>
+          <h2>Curated collections</h2>
+        </header>
+        <div class="collection-grid">
+          <article class="collection-card">
+            <h3>Work From Anywhere</h3>
+            <p>Gear up with tech essentials crafted for remote productivity.</p>
+          </article>
+          <article class="collection-card">
+            <h3>Mindful Living</h3>
+            <p>Eco-friendly products that are kind to you and the planet.</p>
+          </article>
+          <article class="collection-card">
+            <h3>Play &amp; Create</h3>
+            <p>Unleash creativity with tools designed for makers and gamers.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="deals" class="deal-banner" role="complementary">
+        <div>
+          <p class="eyebrow">Limited Time</p>
+          <h2>Save 25% on curated bundles</h2>
+          <p>Exclusive discounts applied automatically at checkout.</p>
+        </div>
+        <button class="btn btn-primary" data-scroll-to="catalog">
+          Shop Deals
+        </button>
+      </section>
+
+      <section class="commerce-flow">
+        <div class="flow-column">
+          <section class="panel" aria-labelledby="panel-login">
+            <header class="panel-header">
+              <h3 id="panel-login">Account</h3>
+              <span data-auth-status class="status status-guest">Guest</span>
+            </header>
+            <div class="panel-body">
+              <p data-auth-message>
+                Log in to sync your shopping activity across all devices.
+              </p>
+              <button class="btn btn-secondary" data-login-trigger>
+                Sign In
+              </button>
+            </div>
+          </section>
+
+          <section class="panel" aria-labelledby="panel-cart">
+            <header class="panel-header">
+              <h3 id="panel-cart">Shopping cart</h3>
+              <span class="status" data-cart-status>0 items</span>
+            </header>
+            <div class="panel-body cart-items" data-cart-items>
+              <p class="empty">Your cart is empty. Start adding products.</p>
+            </div>
+            <footer class="panel-footer">
+              <div class="totals">
+                <span>Subtotal</span>
+                <strong data-cart-subtotal>$0.00</strong>
+              </div>
+              <button class="btn btn-primary" data-scroll-to-checkout>
+                Proceed to Checkout
+              </button>
+            </footer>
+          </section>
+        </div>
+
+        <div class="flow-column">
+          <section
+            id="checkout"
+            class="panel"
+            aria-labelledby="panel-checkout"
+          >
+            <header class="panel-header">
+              <h3 id="panel-checkout">Checkout</h3>
+              <span class="status">Secure</span>
+            </header>
+            <form class="panel-body checkout-form" data-checkout-form>
+              <fieldset>
+                <legend>Shipping details</legend>
+                <div class="field">
+                  <label for="fullName">Full name</label>
+                  <input id="fullName" name="fullName" required />
+                </div>
+                <div class="field">
+                  <label for="email">Email</label>
+                  <input id="email" name="email" type="email" required />
+                </div>
+                <div class="field">
+                  <label for="address">Address</label>
+                  <textarea id="address" name="address" rows="2" required></textarea>
+                </div>
+              </fieldset>
+
+              <fieldset>
+                <legend>Delivery options</legend>
+                <label class="radio">
+                  <input
+                    type="radio"
+                    name="delivery"
+                    value="standard"
+                    checked
+                  />
+                  <span>Standard (3-5 business days) — Free</span>
+                </label>
+                <label class="radio">
+                  <input type="radio" name="delivery" value="express" />
+                  <span>Express (1-2 business days) — $12.00</span>
+                </label>
+              </fieldset>
+
+              <fieldset>
+                <legend>Order notes</legend>
+                <textarea
+                  name="notes"
+                  rows="2"
+                  placeholder="Delivery instructions..."
+                ></textarea>
+              </fieldset>
+
+              <button class="btn btn-primary" type="submit">
+                Continue to Payment
+              </button>
+            </form>
+          </section>
+
+          <section
+            id="payment"
+            class="panel"
+            aria-labelledby="panel-payment"
+          >
+            <header class="panel-header">
+              <h3 id="panel-payment">Payment gateway</h3>
+              <span class="status">SSL 256-bit</span>
+            </header>
+            <form class="panel-body payment-form" data-payment-form>
+              <fieldset>
+                <legend>Payment method</legend>
+                <label class="radio">
+                  <input type="radio" name="paymentMethod" value="card" checked />
+                  <span>Credit / Debit Card</span>
+                </label>
+                <label class="radio">
+                  <input type="radio" name="paymentMethod" value="upi" />
+                  <span>UPI</span>
+                </label>
+                <label class="radio">
+                  <input type="radio" name="paymentMethod" value="cod" />
+                  <span>Cash on Delivery</span>
+                </label>
+              </fieldset>
+
+              <div class="card-fields" data-card-fields>
+                <div class="field">
+                  <label for="cardNumber">Card number</label>
+                  <input
+                    id="cardNumber"
+                    name="cardNumber"
+                    inputmode="numeric"
+                    pattern="[0-9 ]{12,19}"
+                    placeholder="1234 5678 9012 3456"
+                    required
+                  />
+                </div>
+                <div class="field-row">
+                  <div class="field">
+                    <label for="expiry">Expiry</label>
+                    <input
+                      id="expiry"
+                      name="expiry"
+                      placeholder="MM/YY"
+                      pattern="(0[1-9]|1[0-2])/[0-9]{2}"
+                      required
+                    />
+                  </div>
+                  <div class="field">
+                    <label for="cvv">CVV</label>
+                    <input
+                      id="cvv"
+                      name="cvv"
+                      inputmode="numeric"
+                      pattern="[0-9]{3,4}"
+                      placeholder="123"
+                      required
+                    />
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="cardName">Name on card</label>
+                  <input id="cardName" name="cardName" required />
+                </div>
+              </div>
+
+              <div class="upi-field" data-upi-field hidden>
+                <label for="upiId">UPI ID</label>
+                <input
+                  id="upiId"
+                  name="upiId"
+                  placeholder="user@bank"
+                  pattern="[\w.-]+@[\w.-]+"
+                />
+              </div>
+
+              <div class="order-summary" data-order-summary>
+                <h4>Order summary</h4>
+                <ul class="summary-list" data-summary-list></ul>
+                <div class="summary-row">
+                  <span>Subtotal</span>
+                  <strong data-summary-subtotal>$0.00</strong>
+                </div>
+                <div class="summary-row">
+                  <span>Shipping</span>
+                  <strong data-summary-shipping>$0.00</strong>
+                </div>
+                <div class="summary-row total">
+                  <span>Total</span>
+                  <strong data-summary-total>$0.00</strong>
+                </div>
+              </div>
+
+              <button class="btn btn-success" type="submit">
+                Pay Securely
+              </button>
+              <p class="payment-status" role="status" data-payment-status></p>
+            </form>
+          </section>
+        </div>
+      </section>
+
+      <section id="support" class="support">
+        <div class="support-card">
+          <h3>Need assistance?</h3>
+          <p>
+            Chat with our customer success team any time, day or night. We are
+            here to help with orders, returns, and product recommendations.
+          </p>
+          <button class="btn btn-secondary">Start Live Chat</button>
+        </div>
+        <div class="support-card">
+          <h3>Shipping &amp; returns</h3>
+          <p>
+            Free returns within 30 days. Standard shipping is complimentary on
+            orders over $50.
+          </p>
+          <button class="btn btn-text">Learn more</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div>
+        <strong>ShopEase</strong>
+        <p>Designed for modern shoppers, built for delightful experiences.</p>
+      </div>
+      <div class="footer-nav">
+        <a href="#catalog">Catalog</a>
+        <a href="#support">Support</a>
+        <a href="#payment">Payment</a>
+        <a href="#">Privacy</a>
+      </div>
+      <p class="footer-note">&copy; <span data-year></span> ShopEase, Inc.</p>
+    </footer>
+
+    <div class="modal" data-modal hidden>
+      <div class="modal-backdrop" data-modal-close></div>
+      <div class="modal-dialog" role="dialog" aria-modal="true">
+        <header class="modal-header">
+          <h2>Welcome back</h2>
+          <button class="modal-close" type="button" data-modal-close>
+            &times;
+          </button>
+        </header>
+        <form class="modal-body" data-login-form>
+          <label class="field">
+            <span>Email address</span>
+            <input type="email" name="email" required placeholder="you@example.com" />
+          </label>
+          <label class="field">
+            <span>Password</span>
+            <input type="password" name="password" required minlength="6" />
+          </label>
+          <label class="checkbox">
+            <input type="checkbox" name="remember" />
+            <span>Remember me</span>
+          </label>
+          <button class="btn btn-primary" type="submit">Log In</button>
+        </form>
+        <footer class="modal-footer">
+          <small>New here? Create an account during checkout.</small>
+        </footer>
+      </div>
+    </div>
+
+    <template id="product-card-template">
+      <article class="product-card">
+        <div class="product-visual">
+          <img class="product-image" data-product-image alt="" loading="lazy" />
+        </div>
+        <div class="product-info">
+          <p class="product-category"></p>
+          <h3 class="product-name"></h3>
+          <p class="product-description"></p>
+          <div class="product-meta">
+            <span class="product-price"></span>
+            <button class="btn btn-secondary" data-add-to-cart>
+              Add to Cart
+            </button>
+          </div>
+        </div>
+      </article>
+    </template>
+
+    <template id="cart-item-template">
+      <article class="cart-item">
+        <div class="cart-thumb"></div>
+        <div class="cart-details">
+          <h4 class="cart-name"></h4>
+          <p class="cart-price"></p>
+          <div class="cart-controls">
+            <button class="quantity-btn" data-quantity="decrease">-</button>
+            <span class="quantity-value"></span>
+            <button class="quantity-btn" data-quantity="increase">+</button>
+          </div>
+        </div>
+        <button class="remove-item" data-remove-item>&times;</button>
+      </article>
+    </template>
+
+    <script src="scripts/app.js" defer></script>
+  </body>
+</html>
+
